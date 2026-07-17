@@ -26,7 +26,7 @@ class EnableToken(BaseAction):
         token = self._param["token_serial"]
         data = RSA_HEADER_LINE
         data += RSA_ENABLE_TOKEN_QUERY.format(token=token)
-        ret_val, response = self.utils._send_command(self._action_result, data)
+        ret_val, _response = self.utils._send_command(self._action_result, data)
 
         if phantom.is_fail(ret_val):
             return self._action_result.get_status()
