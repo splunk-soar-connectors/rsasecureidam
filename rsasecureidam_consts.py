@@ -32,3 +32,10 @@ RSA_TEST_CONNECTIVITY_SUCCESS = "Test Connectivity Passed"
 RSA_TEST_CONNECTIVITY_FAIL = "Test Connectivity Failed"
 RSA_TOKEN_ENABLE_MESSAGE = "Token has been successfully enabled!"
 RSA_TOKEN_REVOKE_MESSAGE = "Token has been successfully disabled!"
+
+
+def validate_token_serial(value):
+    """Return an ASCII decimal RSA token serial or raise ValueError."""
+    if not isinstance(value, str) or not value or not value.isascii() or not value.isdecimal():
+        raise ValueError("token_serial must contain only ASCII decimal digits")
+    return value
