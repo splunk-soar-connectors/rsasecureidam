@@ -102,28 +102,23 @@ class RSASecureIdAMUtils:
 
             success, data, exit_status = self._get_output(timeout, super_admin_user_password)
 
-            if exit_status:
-                if data.find("Error 2004:") != -1:
-                    data = str(data).split(":")
-                    data = data[1]
-                    self._connector.save_progress("Authentication Error.", data)
-                    sftp.remove(input_file)
-                    return (
-                        action_result.set_status(
-                            phantom.APP_ERROR, "Authentication failed. Please enter valid Super Admin Username and Password"
-                        ),
-                        [],
-                    )
-                else:
-                    log_file = sftp.file(output_file, "r")
-                    logs = str(log_file.read())
-                    if logs.find("Failure") != -1:
-                        rej_data_file = sftp.file(output_reject_file, "r")
-                        data = rej_data_file.read()
-                        self._connector.debug_print(f"Logs for the action: {data}")
-                        data = str(data.splitlines()[1].split(":"))[1]
-                        rej_data_file.close()
-                    log_file.close()
+            if exit_status and "Error 2004:" in data:
+                self._connector.save_progress("Authentication Error.", data)
+                sftp.remove(input_file)
+                return (
+                    action_result.set_status(phantom.APP_ERROR, "Authentication failed. Please enter valid Super Admin Username and Password"),
+                    [],
+                )
+
+            log_file = sftp.file(output_file, "r")
+            logs = consts.decode_remote_text(log_file.read())
+            log_file.close()
+
+            reject_file = sftp.file(output_reject_file, "r")
+            reject_data = reject_file.read()
+            reject_file.close()
+            rejected_rows = consts.get_rejected_rows(reject_data)
+            self._connector.debug_print(f"Reject rows for the action: {rejected_rows}")
 
             self._connector.debug_print("Deleting output files")
             sftp.remove(input_file)
@@ -131,7 +126,13 @@ class RSASecureIdAMUtils:
             sftp.remove(output_reject_file)
             output += data
 
+            if rejected_rows or consts.batch_log_has_failures(logs):
+                details = "\n".join(rejected_rows) or logs
+                sftp.remove(output_results_file)
+                return action_result.set_status(phantom.APP_ERROR, f"RSA AMBulkAdmin rejected one or more records.\r\n{details}"), []
+
             if exit_status or (not success):
+                sftp.remove(output_results_file)
                 return action_result.set_status(phantom.APP_ERROR, f"Error occured.\r\nOutput: {output}\r\nExit Status: {exit_status}"), []
 
             if self._connector.get_action_identifier() == "list_tokens":
@@ -142,6 +143,8 @@ class RSASecureIdAMUtils:
                 results_file.close()
                 sftp.remove(output_results_file)
                 return action_result.set_status(phantom.APP_SUCCESS), token_list
+
+            sftp.remove(output_results_file)
 
         except Exception as e:
             return action_result.set_status(phantom.APP_ERROR, f"Error occured.\r\nDetails:{e}"), []

@@ -13,6 +13,8 @@
 # either express or implied. See the License for the specific language governing permissions
 # and limitations under the License.
 
+import re
+
 
 RSA_RUN_COMMAND = (
     "./rsautil AMBulkAdmin -a {username} --ctkip -i {input_file}"
@@ -39,3 +41,21 @@ def validate_token_serial(value):
     if not isinstance(value, str) or not value or not value.isascii() or not value.isdecimal():
         raise ValueError("token_serial must contain only ASCII decimal digits")
     return value
+
+
+def decode_remote_text(value):
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
+    return str(value or "")
+
+
+def get_rejected_rows(value):
+    lines = [line.strip() for line in decode_remote_text(value).splitlines() if line.strip()]
+    if lines and lines[0].lower().startswith("action,"):
+        lines = lines[1:]
+    return lines
+
+
+def batch_log_has_failures(value):
+    match = re.search(r"\bFailure\s*:\s*(\d+)", decode_remote_text(value), re.IGNORECASE)
+    return bool(match and int(match.group(1)) > 0)
