@@ -79,7 +79,6 @@ class RSASecureIdAMUtils:
                 return action_result.set_status(phantom.APP_ERROR, "Please enter valid Super Admin Username and Password."), []
             command = consts.RSA_RUN_COMMAND.format(
                 username=super_admin_user,
-                password=super_admin_user_password,
                 input_file=input_file,
                 output_results_file=output_results_file,
                 output_log_file=output_file,
@@ -101,7 +100,7 @@ class RSASecureIdAMUtils:
 
             self._shell_channel.exec_command(command)
 
-            success, data, exit_status = self._get_output(timeout)
+            success, data, exit_status = self._get_output(timeout, super_admin_user_password)
 
             if exit_status:
                 if data.find("Error 2004:") != -1:
@@ -160,12 +159,12 @@ class RSASecureIdAMUtils:
 
         return token_list
 
-    def _get_output(self, timeout):
+    def _get_output(self, timeout, prompt_password=None):
         """
         returns:
             success, data, exit_status
         """
-        sendpw = True
+        sendpw = bool(prompt_password)
         self._shell_channel.settimeout(2)
         self._shell_channel.set_combine_stderr(True)
         output = ""
@@ -181,9 +180,9 @@ class RSASecureIdAMUtils:
                         output += recv_output
                     else:
                         break
-                    if sendpw and self._password:
+                    if sendpw:
                         try:
-                            self._shell_channel.send(f"{self._password}\n")
+                            self._shell_channel.send(f"{prompt_password}\n")
                         except OSError:
                             pass
                         sendpw = False
