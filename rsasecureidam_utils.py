@@ -35,7 +35,8 @@ class RSASecureIdAMUtils:
         self._connector.save_progress(f"Connecting to {self.hostname}")
 
         self._ssh_client = paramiko.SSHClient()
-        self._ssh_client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+        self._ssh_client.load_system_host_keys()
+        self._ssh_client.set_missing_host_key_policy(paramiko.RejectPolicy())
 
         if not ph_utils.is_ip(self.hostname):
             return False, "Please enter valid IP hostname"
