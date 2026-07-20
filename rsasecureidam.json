@@ -12,8 +12,8 @@
     "product_version_regex": ".*",
     "publisher": "Splunk",
     "license": "Copyright (c) 2023-2026 Splunk Inc.",
-    "app_version": "1.0.5",
-    "utctime_updated": "2026-06-23T16:18:42.995124Z",
+    "app_version": "1.0.6",
+    "utctime_updated": "2026-07-20T18:26:35.516460Z",
     "package_name": "phantom_rsasecureidam",
     "main_module": "rsasecureidam_connector.py",
     "latest_tested_versions": [
