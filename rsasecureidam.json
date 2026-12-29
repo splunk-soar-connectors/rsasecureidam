@@ -7,7 +7,7 @@
     "logo": "logo_rsasecureidam.svg",
     "logo_dark": "logo_rsasecureidam_dark.svg",
     "product_name": "RSA SecureID Authentication Manager",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "fips_compliant": true,
     "product_version_regex": ".*",
     "publisher": "Splunk",
@@ -315,51 +315,22 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": [
-            {
-                "module": "bcrypt",
-                "input_file": "wheels/py39/bcrypt-4.3.0-cp39-abi3-manylinux_2_28_x86_64.whl"
-            },
-            {
-                "module": "cffi",
-                "input_file": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
-            },
-            {
-                "module": "cryptography",
-                "input_file": "wheels/py39/cryptography-49.0.0-cp39-abi3-manylinux_2_28_x86_64.whl"
-            },
-            {
-                "module": "paramiko",
-                "input_file": "wheels/py3/paramiko-3.5.0-py3-none-any.whl"
-            },
-            {
-                "module": "pycparser",
-                "input_file": "wheels/py3/pycparser-2.23-py3-none-any.whl"
-            },
-            {
-                "module": "pynacl",
-                "input_file": "wheels/py3/pynacl-1.6.2-cp38-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl"
-            },
-            {
-                "module": "typing_extensions",
-                "input_file": "wheels/py3/typing_extensions-4.16.0-py3-none-any.whl"
-            }
-        ]
-    },
     "pip313_dependencies": {
         "wheel": [
             {
                 "module": "bcrypt",
-                "input_file": "wheels/py39/bcrypt-4.3.0-cp39-abi3-manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py39/bcrypt-4.3.0-cp39-abi3-manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py39/bcrypt-4.3.0-cp39-abi3-manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "cffi",
-                "input_file": "wheels/py313/cffi-2.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py313/cffi-2.1.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py313/cffi-2.1.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl"
             },
             {
                 "module": "cryptography",
-                "input_file": "wheels/py3/cryptography-49.0.0-cp311-abi3-manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py3/cryptography-49.0.0-cp311-abi3-manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py3/cryptography-49.0.0-cp311-abi3-manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "paramiko",
@@ -371,7 +342,8 @@
             },
             {
                 "module": "pynacl",
-                "input_file": "wheels/py3/pynacl-1.6.2-cp38-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py3/pynacl-1.6.2-cp38-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py3/pynacl-1.6.2-cp38-abi3-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl"
             }
         ]
     }
