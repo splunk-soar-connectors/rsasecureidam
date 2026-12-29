@@ -54,7 +54,9 @@ class RevokeTokenAction(unittest.TestCase):
         """
 
         mock_get.return_value.ret_val = False
-        mock_get.return_value.response = "Error occured. Details:a bytes-like object is required, not 'str'"
+        mock_get.return_value.response = (
+            "Error occured. Details:a bytes-like object is required, not 'str'"
+        )
 
         self.test_json["parameters"] = [{"token": "dghghj2"}]
 

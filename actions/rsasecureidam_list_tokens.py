@@ -21,7 +21,9 @@ from rsasecureidam_consts import RSA_LIST_TOKEN_HEADER_LINE, RSA_LIST_TOKENS_QUE
 
 class ListTokens(BaseAction):
     def execute(self):
-        self._connector.save_progress(f"In action handler for: {self._connector.get_action_identifier()}")
+        self._connector.save_progress(
+            f"In action handler for: {self._connector.get_action_identifier()}"
+        )
 
         list_only_assigned_tokens = self._param.get("list_only_assigned_tokens", True)
         data = RSA_LIST_TOKEN_HEADER_LINE

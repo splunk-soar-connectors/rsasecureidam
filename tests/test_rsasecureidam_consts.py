@@ -13,7 +13,12 @@
 
 import unittest
 
-from rsasecureidam_consts import RSA_RUN_COMMAND, batch_log_has_failures, get_rejected_rows, validate_token_serial
+from rsasecureidam_consts import (
+    RSA_RUN_COMMAND,
+    batch_log_has_failures,
+    get_rejected_rows,
+    validate_token_serial,
+)
 
 
 class ValidateTokenSerialTest(unittest.TestCase):
@@ -26,12 +31,17 @@ class ValidateTokenSerialTest(unittest.TestCase):
 
     def test_rejects_non_decimal_values(self):
         for value in ("", "123,1\nCTS,999,0", "１２３", 123):
-            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "ASCII decimal digits"):
+            with (
+                self.subTest(value=value),
+                self.assertRaisesRegex(ValueError, "ASCII decimal digits"),
+            ):
                 validate_token_serial(value)
 
     def test_rejected_rows_decodes_bytes_and_ignores_header(self):
         rejected = b"Action,TokSerial,TokEnabled\nCTS,000999888,0: Failure: token was not found\n"
-        self.assertEqual(get_rejected_rows(rejected), ["CTS,000999888,0: Failure: token was not found"])
+        self.assertEqual(
+            get_rejected_rows(rejected), ["CTS,000999888,0: Failure: token was not found"]
+        )
 
     def test_batch_log_failure_count(self):
         self.assertFalse(batch_log_has_failures("Records read: 1 Success: 1 Failure: 0"))

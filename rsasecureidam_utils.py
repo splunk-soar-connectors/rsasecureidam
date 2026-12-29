@@ -43,10 +43,18 @@ class RSASecureIdAMUtils:
 
         try:
             self._ssh_client.connect(
-                hostname=self.hostname, username=self._username, password=self._password, allow_agent=False, look_for_keys=True, timeout=30
+                hostname=self.hostname,
+                username=self._username,
+                password=self._password,
+                allow_agent=False,
+                look_for_keys=True,
+                timeout=30,
             )
         except Exception as e:
-            return False, f"SSH connection attempt failed. Please enter valid values for asset parameters. {e!s}"
+            return (
+                False,
+                f"SSH connection attempt failed. Please enter valid values for asset parameters. {e!s}",
+            )
 
         return True, "SSH connection successful"
 
@@ -76,7 +84,9 @@ class RSASecureIdAMUtils:
             output_reject_file = f"ph_rsa_rej_{filename}.csv"
             path = "/opt/rsa/am/utils/"
             if not (super_admin_user and super_admin_user_password):
-                return action_result.set_status(phantom.APP_ERROR, "Please enter valid Super Admin Username and Password."), []
+                return action_result.set_status(
+                    phantom.APP_ERROR, "Please enter valid Super Admin Username and Password."
+                ), []
             command = consts.RSA_RUN_COMMAND.format(
                 username=super_admin_user,
                 input_file=input_file,
@@ -92,7 +102,9 @@ class RSASecureIdAMUtils:
                 f.write(input_data)
                 f.close()
             except Exception as e:
-                return action_result.set_status(phantom.APP_ERROR, f"Error in creating input file. {e!s}"), []
+                return action_result.set_status(
+                    phantom.APP_ERROR, f"Error in creating input file. {e!s}"
+                ), []
 
             trans = self._ssh_client.get_transport()
             self._shell_channel = trans.open_session()
@@ -106,7 +118,10 @@ class RSASecureIdAMUtils:
                 self._connector.save_progress("Authentication Error.", data)
                 sftp.remove(input_file)
                 return (
-                    action_result.set_status(phantom.APP_ERROR, "Authentication failed. Please enter valid Super Admin Username and Password"),
+                    action_result.set_status(
+                        phantom.APP_ERROR,
+                        "Authentication failed. Please enter valid Super Admin Username and Password",
+                    ),
                     [],
                 )
 
@@ -129,11 +144,16 @@ class RSASecureIdAMUtils:
             if rejected_rows or consts.batch_log_has_failures(logs):
                 details = "\n".join(rejected_rows) or logs
                 sftp.remove(output_results_file)
-                return action_result.set_status(phantom.APP_ERROR, f"RSA AMBulkAdmin rejected one or more records.\r\n{details}"), []
+                return action_result.set_status(
+                    phantom.APP_ERROR, f"RSA AMBulkAdmin rejected one or more records.\r\n{details}"
+                ), []
 
             if exit_status or (not success):
                 sftp.remove(output_results_file)
-                return action_result.set_status(phantom.APP_ERROR, f"Error occured.\r\nOutput: {output}\r\nExit Status: {exit_status}"), []
+                return action_result.set_status(
+                    phantom.APP_ERROR,
+                    f"Error occured.\r\nOutput: {output}\r\nExit Status: {exit_status}",
+                ), []
 
             if self._connector.get_action_identifier() == "list_tokens":
                 results_file = sftp.file(output_results_file, "r")
@@ -191,7 +211,9 @@ class RSASecureIdAMUtils:
                         sendpw = False
                 elif timeout and ctime - stime >= timeout:
                     return False, "Error: Timeout", None
-                elif self._shell_channel.exit_status_ready() and not self._shell_channel.recv_ready():
+                elif (
+                    self._shell_channel.exit_status_ready() and not self._shell_channel.recv_ready()
+                ):
                     break
                 time.sleep(1)
         except Exception as e:

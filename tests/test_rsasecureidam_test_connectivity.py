@@ -54,7 +54,9 @@ class TestConnectivityAction(unittest.TestCase):
         """
 
         mock_get.return_value.ret_val = False
-        mock_get.return_value.response = "SSH connection attempt failed. Please enter valid values for asset parameters"
+        mock_get.return_value.response = (
+            "SSH connection attempt failed. Please enter valid values for asset parameters"
+        )
 
         ret_val = self.connector._handle_action(json.dumps(self.test_json), None)
         ret_val = json.loads(ret_val)

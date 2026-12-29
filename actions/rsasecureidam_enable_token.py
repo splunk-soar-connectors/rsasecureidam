@@ -16,12 +16,19 @@
 import phantom.app as phantom
 
 from actions import BaseAction
-from rsasecureidam_consts import RSA_ENABLE_TOKEN_QUERY, RSA_HEADER_LINE, RSA_TOKEN_ENABLE_MESSAGE, validate_token_serial
+from rsasecureidam_consts import (
+    RSA_ENABLE_TOKEN_QUERY,
+    RSA_HEADER_LINE,
+    RSA_TOKEN_ENABLE_MESSAGE,
+    validate_token_serial,
+)
 
 
 class EnableToken(BaseAction):
     def execute(self):
-        self._connector.save_progress(f"In action handler for: {self._connector.get_action_identifier()}")
+        self._connector.save_progress(
+            f"In action handler for: {self._connector.get_action_identifier()}"
+        )
 
         token = validate_token_serial(self._param["token_serial"])
         data = RSA_HEADER_LINE
