@@ -21,7 +21,6 @@ from unittest.mock import patch
 from rsasecureidam_connector import RsaSecureidAM
 from tests import rsasecureidam_config
 
-
 # from unittest.mock import patch
 
 
