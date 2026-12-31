@@ -39,9 +39,7 @@ class ValidateTokenSerialTest(unittest.TestCase):
 
     def test_rejected_rows_decodes_bytes_and_ignores_header(self):
         rejected = b"Action,TokSerial,TokEnabled\nCTS,000999888,0: Failure: token was not found\n"
-        self.assertEqual(
-            get_rejected_rows(rejected), ["CTS,000999888,0: Failure: token was not found"]
-        )
+        assert (get_rejected_rows(rejected)) == (["CTS,000999888,0: Failure: token was not found"])
 
     def test_batch_log_failure_count(self):
         self.assertFalse(batch_log_has_failures("Records read: 1 Success: 1 Failure: 0"))
