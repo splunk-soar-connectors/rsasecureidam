@@ -23,8 +23,8 @@ from rsasecureidam_consts import (
 
 class ValidateTokenSerialTest(unittest.TestCase):
     def test_admin_password_is_not_a_command_argument(self):
-        self.assertNotIn("-P", RSA_RUN_COMMAND)
-        self.assertNotIn("{password}", RSA_RUN_COMMAND)
+        assert ("-P") not in (RSA_RUN_COMMAND)
+        assert ("{password}") not in (RSA_RUN_COMMAND)
 
     def test_accepts_ascii_digits(self):
         assert (validate_token_serial("000123456789")) == ("000123456789")
