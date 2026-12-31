@@ -27,7 +27,7 @@ class ValidateTokenSerialTest(unittest.TestCase):
         self.assertNotIn("{password}", RSA_RUN_COMMAND)
 
     def test_accepts_ascii_digits(self):
-        self.assertEqual(validate_token_serial("000123456789"), "000123456789")
+        assert (validate_token_serial("000123456789")) == ("000123456789")
 
     def test_rejects_non_decimal_values(self):
         for value in ("", "123,1\nCTS,999,0", "１２３", 123):
