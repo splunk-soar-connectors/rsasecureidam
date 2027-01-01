@@ -1,4 +1,4 @@
-# File: rsasecureidam_consts.py
+# This source file is rsasecureidam_consts.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

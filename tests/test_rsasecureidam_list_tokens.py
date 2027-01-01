@@ -1,4 +1,4 @@
-# File: test_rsasecureidam_list_tokens.py
+# This source file is test_rsasecureidam_list_tokens.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #
@@ -17,11 +17,8 @@ import json
 import unittest
 from unittest.mock import patch
 
-# import rsasecureidam_consts as consts
 from rsasecureidam_connector import RsaSecureidAM
 from tests import rsasecureidam_config
-
-# from unittest.mock import patch
 
 
 @patch("rsasecureidam_utils._send_command")

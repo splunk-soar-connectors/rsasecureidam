@@ -1,4 +1,4 @@
-# File: rsasecureidam_list_tokens.py
+# This source file is rsasecureidam_list_tokens.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

@@ -1,4 +1,4 @@
-# File: rsasecureidam_utils.py
+# This source file is rsasecureidam_utils.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

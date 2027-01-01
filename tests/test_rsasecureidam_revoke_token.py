@@ -1,4 +1,4 @@
-# File: test_rsasecureidam_revoke_token.py
+# This source file is test_rsasecureidam_revoke_token.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #

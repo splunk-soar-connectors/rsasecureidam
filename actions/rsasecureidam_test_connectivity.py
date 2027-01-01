@@ -1,4 +1,4 @@
-# File: rsasecureidam_test_connectivity.py
+# This source file is rsasecureidam_test_connectivity.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #
@@ -15,7 +15,6 @@
 
 import phantom.app as phantom
 
-# import rsasecureidam_consts as consts
 from actions import BaseAction
 from rsasecureidam_consts import RSA_TEST_CONNECTIVITY_FAIL, RSA_TEST_CONNECTIVITY_SUCCESS
 

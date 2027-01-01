@@ -1,4 +1,4 @@
-# File: rsasecureidam_config.py
+# This source file is rsasecureidam_config.py.
 #
 # Copyright (c) 2023-2026 Splunk Inc.
 #
