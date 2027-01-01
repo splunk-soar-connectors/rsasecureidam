@@ -42,5 +42,5 @@ class ValidateTokenSerialTest(unittest.TestCase):
         assert (get_rejected_rows(rejected)) == (["CTS,000999888,0: Failure: token was not found"])
 
     def test_batch_log_failure_count(self):
-        self.assertFalse(batch_log_has_failures("Records read: 1 Success: 1 Failure: 0"))
-        self.assertTrue(batch_log_has_failures("Records read: 1 Success: 0 Failure: 1"))
+        assert not batch_log_has_failures("Records read: 1 Success: 1 Failure: 0")
+        assert batch_log_has_failures("Records read: 1 Success: 0 Failure: 1")
